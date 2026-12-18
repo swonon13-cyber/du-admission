@@ -1,0 +1,25 @@
+{
+ "name": "Varsity Admission",
+ "short_name": "Varsity Admission",
+ "description": "DU ক, খ, গ ইউনিট ভর্তি প্রস্তুতি — Model Test, Previous Year প্রশ্ন, Subject Practice",
+ "lang": "bn",
+ "start_url": ".",
+ "scope": ".",
+ "display": "standalone",
+ "background_color": "#5b0f1d",
+ "theme_color": "#5b0f1d",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
