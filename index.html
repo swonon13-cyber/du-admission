@@ -82,10 +82,11 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:8px 16px 20px;l
 <main>
 
 <section id="home">
-<div class="card hide" id="installCard" style="background:linear-gradient(135deg,#12284a,#1d4e89);color:#fff">
+<div class="card" id="installCard" style="background:linear-gradient(135deg,#12284a,#1d4e89);color:#fff">
 <h2 style="color:#fff">📱 App Download করো</h2>
-<p style="margin:0 0 10px;opacity:.95">Varsity Admission app phone-এ install করে offline-ও model test দাও। Download না করলেও website থেকেই সব চলবে।</p>
-<button class="btn gold" style="text-align:center" onclick="installApp()">⬇️ App Install করো</button>
+<p style="margin:0 0 10px;opacity:.95">Button-এ click করলেই সরাসরি app download হবে। Android phone-এ APK download করে install করো, offline-ও model test দিতে পারবে। Download না করলেও website থেকেই সব চলবে।</p>
+<button class="btn gold" style="text-align:center;justify-content:center" onclick="installApp()">⬇️ App Download করো</button>
+<a class="btn2" href="varsity-admission.apk" download="varsity-admission.apk" style="display:block;text-align:center;text-decoration:none;box-sizing:border-box">📲 সরাসরি APK Download (Android)</a>
 <button class="btn2" onclick="dismissInstall()">পরে করবো</button></div>
 
 <div class="card" id="authCard"><h2>👤 Account</h2>
@@ -223,6 +224,32 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:8px 16px 20px;l
 <p class="muted hide" id="helpStatus" style="font-weight:700"></p>
 <button class="btn" style="text-align:center" onclick="sendComplaint()">📨 পাঠাও</button></div>
 
+<section id="admin" class="hide"><div class="card"><h2>🔐 Admin Panel</h2>
+<div id="adminLock">
+<p class="muted" style="margin-top:0">Shudhu admin-er jonno. PIN diye unlock koro.</p>
+<input class="search" id="adminPin" type="password" inputmode="numeric" autocomplete="off" placeholder="Admin PIN">
+<p class="muted hide" id="adminMsg" style="color:var(--red);font-weight:700"></p>
+<button class="btn gold" style="text-align:center;justify-content:center" onclick="unlockAdmin()">🔓 Unlock</button>
+</div>
+<div id="adminBody" class="hide">
+<div class="row">
+<div class="stat"><b id="adTotalVisitors">—</b>Total Visitor</div>
+<div class="stat"><b id="adTodayVisitors">—</b>Ajker Visitor</div>
+<div class="stat"><b id="adSignups">—</b>Sign Up</div>
+<div class="stat"><b id="adComplaints">—</b>Complain</div>
+</div>
+<div class="row" style="margin-top:10px">
+<div class="stat"><b id="adTotalVisits">—</b>Total Visit</div>
+<div class="stat"><b id="adTodayVisits">—</b>Ajker Visit</div>
+</div>
+<h3>📅 Last 7 Din</h3><div id="adLast7"></div>
+<h3>🆘 Complain List</h3><div id="adComplaintList"></div>
+<button class="btn2" onclick="refreshAdmin()">🔄 Refresh</button>
+<button class="btn2" onclick="lockAdmin()">🔒 Lock</button>
+</div>
+<button class="btn2" onclick="goHome()">🏠 Home</button></div></section>
+
+<p style="text-align:center;margin:4px 0 10px"><button onclick="show('admin')" style="background:none;border:none;color:#9a7b82;font:inherit;font-size:13px;cursor:pointer">🔐 Admin</button></p>
 <footer id="footNote"></footer>
 </main>
 
@@ -340,7 +367,7 @@ function loadP(){try{return JSON.parse(localStorage.getItem('du-progress-'+UNIT)
 function saveP(p){try{localStorage.setItem('du-progress-'+UNIT,JSON.stringify(p))}catch(e){} if(typeof syncProgress==='function')syncProgress()}
 function prog(){const p=loadP();return{att:p.att||0,cor:p.cor||0,best:(p.best===undefined?null:p.best),wrong:p.wrong||[],bm:p.bm||[],mocks:p.mocks||0,subj:p.subj||{}}}
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function show(id){['home','quiz','result','wrong','tips'].forEach(s=>$(s).classList.toggle('hide',s!==id));
+function show(id){['home','quiz','result','wrong','tips','admin'].forEach(s=>$(s).classList.toggle('hide',s!==id));
  $('navHome').classList.toggle('on',id==='home');window.scrollTo(0,0)}
 function setUnit(u){UNIT=u;try{localStorage.setItem('du-unit',u)}catch(e){}
 /* ---------- Auth (Supabase) ---------- */
@@ -467,19 +494,26 @@ let deferredPrompt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;
  if(!localStorage.getItem('va-install-dismissed'))$('installCard').classList.remove('hide')});
 window.addEventListener('appinstalled',()=>{$('installCard').classList.add('hide')});
+function downloadApk(){
+ const a=document.createElement('a');
+ a.href='varsity-admission.apk';a.download='varsity-admission.apk';
+ document.body.appendChild(a);a.click();a.remove();
+}
 async function installApp(){
  if(deferredPrompt){deferredPrompt.prompt();
   const c=await deferredPrompt.userChoice;deferredPrompt=null;
-  if(c.outcome==='accepted')$('installCard').classList.add('hide');}
- else alert('Phone-এর browser menu (⋮) থেকে "Add to Home screen" / "Install app" চাপ দাও। তাহলেই app-এর মতো install হয়ে যাবে।');
+  if(c.outcome==='accepted')$('installCard').classList.add('hide');
+  else downloadApk();}
+ else downloadApk();
 }
 function dismissInstall(){$('installCard').classList.add('hide');
  try{localStorage.setItem('va-install-dismissed','1')}catch(e){}}
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
  navigator.serviceWorker.register('sw.js').catch(()=>{});
- // iOS / no prompt event: show banner with instructions once
- setTimeout(()=>{if(!deferredPrompt&&!window.matchMedia('(display-mode: standalone)').matches
-   &&!localStorage.getItem('va-install-dismissed'))$('installCard').classList.remove('hide')},2500);
+ // Download card: show right away unless already installed/dismissed
+ if(window.matchMedia('(display-mode: standalone)').matches||location.protocol==='file:'
+   ||localStorage.getItem('va-install-dismissed'))$('installCard').classList.add('hide');
+ else $('installCard').classList.remove('hide');
 }
 
 
@@ -952,19 +986,26 @@ let deferredPrompt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;
  if(!localStorage.getItem('va-install-dismissed'))$('installCard').classList.remove('hide')});
 window.addEventListener('appinstalled',()=>{$('installCard').classList.add('hide')});
+function downloadApk(){
+ const a=document.createElement('a');
+ a.href='varsity-admission.apk';a.download='varsity-admission.apk';
+ document.body.appendChild(a);a.click();a.remove();
+}
 async function installApp(){
  if(deferredPrompt){deferredPrompt.prompt();
   const c=await deferredPrompt.userChoice;deferredPrompt=null;
-  if(c.outcome==='accepted')$('installCard').classList.add('hide');}
- else alert('Phone-এর browser menu (⋮) থেকে "Add to Home screen" / "Install app" চাপ দাও। তাহলেই app-এর মতো install হয়ে যাবে।');
+  if(c.outcome==='accepted')$('installCard').classList.add('hide');
+  else downloadApk();}
+ else downloadApk();
 }
 function dismissInstall(){$('installCard').classList.add('hide');
  try{localStorage.setItem('va-install-dismissed','1')}catch(e){}}
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
  navigator.serviceWorker.register('sw.js').catch(()=>{});
- // iOS / no prompt event: show banner with instructions once
- setTimeout(()=>{if(!deferredPrompt&&!window.matchMedia('(display-mode: standalone)').matches
-   &&!localStorage.getItem('va-install-dismissed'))$('installCard').classList.remove('hide')},2500);
+ // Download card: show right away unless already installed/dismissed
+ if(window.matchMedia('(display-mode: standalone)').matches||location.protocol==='file:'
+   ||localStorage.getItem('va-install-dismissed'))$('installCard').classList.add('hide');
+ else $('installCard').classList.remove('hide');
 }
 
 
@@ -1027,6 +1068,82 @@ function startLivePractice(){
  examTitle='Daily Live Practice — '+U().name;
  queue=dailyQuestions();idx=0;show('quiz');renderQ();
 }
+
+
+/* ---------- Visitor log + Admin panel (PIN-protected) ---------- */
+const ADMIN_PIN_HASH='dda03abb38aa30f5c1d113aabb38d35e7f53143c2b96cfcb4a19a466408e4f05'; // sha256('va-admin:'+PIN) — PIN nije app-e nai
+let adminPinMem='';
+function escHtml(x){return String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function logVisit(){
+ try{
+  if(sessionStorage.getItem('va-visit-logged'))return;
+  let vid=localStorage.getItem('va-visitor-id');
+  if(!vid){vid=(crypto.randomUUID?crypto.randomUUID():'v'+Date.now()+Math.random().toString(36).slice(2));
+   localStorage.setItem('va-visitor-id',vid)}
+  sessionStorage.setItem('va-visit-logged','1');
+  await fetch(SB_URL+'/rest/v1/du_visits',{method:'POST',
+   headers:{...sbHeaders(false),'Prefer':'return=minimal'},
+   body:JSON.stringify({visitor_id:vid,path:location.pathname.slice(0,200),
+    source:location.protocol==='file:'?'app':'web',
+    referrer:(document.referrer||'').slice(0,300),
+    user_agent:(navigator.userAgent||'').slice(0,300)})});
+ }catch(e){}
+}
+async function sha256Hex(txt){
+ const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(txt));
+ return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+function adminError(t){const m=$('adminMsg');m.textContent=t;m.classList.remove('hide')}
+async function fetchAdminStats(pin){
+ const r=await fetch(SB_URL+'/rest/v1/rpc/du_admin_stats',{method:'POST',
+  headers:sbHeaders(false),body:JSON.stringify({pin:pin})});
+ if(!r.ok)throw new Error('server');
+ return await r.json();
+}
+function renderAdmin(d){
+ $('adTotalVisitors').textContent=d.total_visitors;
+ $('adTodayVisitors').textContent=d.today_visitors;
+ $('adSignups').textContent=d.signup_count;
+ $('adComplaints').textContent=d.complaint_count;
+ $('adTotalVisits').textContent=d.total_visits;
+ $('adTodayVisits').textContent=d.today_visits;
+ $('adLast7').innerHTML=(d.last7&&d.last7.length)
+  ?'<table><tr><th>Din</th><th>Visitor</th><th>Visit</th></tr>'+d.last7.map(x=>
+    '<tr><td>'+escHtml(x.day)+'</td><td>'+escHtml(x.visitors)+'</td><td>'+escHtml(x.visits)+'</td></tr>').join('')+'</table>'
+  :'<p class="muted">Ekhono visit nai.</p>';
+ $('adComplaintList').innerHTML=(d.complaints&&d.complaints.length)
+  ?d.complaints.map(c=>'<div class="wrongitem"><b>'+escHtml(c.name||'Nam nai')+'</b> '
+    +escHtml(c.email||'')+'<br><small>'+escHtml(new Date(c.created_at).toLocaleString('en-GB',{timeZone:'Asia/Dhaka'}))
+    +' • '+escHtml(c.unit||'')+' • '+escHtml(c.status||'')+'</small><br>'+escHtml(c.message)+'</div>').join('')
+  :'<p class="muted">Kono complain nai. 🎉</p>';
+}
+async function unlockAdmin(){
+ const pin=$('adminPin').value.trim();
+ if(!pin){adminError('PIN daw.');return}
+ try{
+  if(crypto.subtle&&await sha256Hex('va-admin:'+pin)!==ADMIN_PIN_HASH){
+   adminError('PIN vul. Abar try koro.');return}
+  const d=await fetchAdminStats(pin);
+  if(d.error==='locked'){adminError('Onekbar vul PIN deya hoyeche. 15 minute pore try koro.');return}
+  if(d.error){adminError('PIN vul. Abar try koro.');return}
+  adminPinMem=pin;$('adminPin').value='';
+  $('adminMsg').classList.add('hide');
+  $('adminLock').classList.add('hide');$('adminBody').classList.remove('hide');
+  renderAdmin(d);
+ }catch(e){adminError('Server-e connect hocche na. Internet check kore abar try koro.')}
+}
+async function refreshAdmin(){
+ if(!adminPinMem){lockAdmin();return}
+ try{const d=await fetchAdminStats(adminPinMem);
+  if(d.error){lockAdmin();adminError('Session shesh. PIN diye abar unlock koro.');return}
+  renderAdmin(d);
+ }catch(e){adminError('Refresh hoyni. Internet check koro.')}
+}
+function lockAdmin(){
+ adminPinMem='';$('adminPin').value='';
+ $('adminBody').classList.add('hide');$('adminLock').classList.remove('hide');
+}
+logVisit();
 
 rebuildIndex();refreshHome();initAuth();refreshLive();
 </script>
