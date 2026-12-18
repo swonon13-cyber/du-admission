@@ -111,24 +111,40 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:8px 16px 20px;l
 <div class="units" id="unitSel" style="margin-top:10px"></div>
 <p class="muted" id="unitDesc" style="margin:10px 0 0"></p></div>
 
-<div class="card" style="border:3px solid var(--gold)"><h2>🗂️ Question Bank Exam</h2>
-<p class="muted" style="margin-top:0">যেকোনো question bank বেছে তার উপর <b>timed exam</b> দাও — বিশ্ববিদ্যালয়, ইউনিট, বছর ও বিষয় select করো। একটা বছর select করে সেই বছরের <b>full question bank</b>-এর exam, অথবা <b>100 MCQ mode</b>-ও দেওয়া যাবে। ভুল উত্তরে −0.25, শেষে result ও wrong review।</p>
+<div class="card" style="border:3px solid var(--gold)"><h2>🗂️ Question Bank Practice</h2>
+<p class="muted" style="margin-top:0">যেকোনো question bank বেছে <b>practice</b> করো — বিশ্ববিদ্যালয়, ইউনিট, বছর ও বিষয় select করো। <b>Practice All Questions</b> অথবা <b>Practice 25/50/100 Questions</b> (25/50/100 select করলে bank থেকে <b>randomly</b> প্রশ্ন আসবে, প্রত্যেকবার আলাদা set) — timer নেই, উত্তর দিলেই সঠিক/ভুল + explanation, progress save হবে।</p>
 <div class="qbgrid">
 <label>বিশ্ববিদ্যালয়<select class="search" id="qbUni" onchange="qbUniChange()"></select></label>
 <label>ইউনিট / Bank<select class="search" id="qbUnit" onchange="qbRefresh()"></select></label>
 <label>বছর<select class="search" id="qbYear" onchange="qbRefresh()"></select></label>
 <label>বিষয়<select class="search" id="qbSubject" onchange="qbRefresh()"></select></label>
-<label style="grid-column:1/-1">Exam Mode<select class="search" id="qbCount" onchange="qbRefresh()">
-<option value="full">📚 Full Question Bank (select করা বছরের সব প্রশ্ন)</option>
-<option value="100">💯 100 MCQ Exam</option>
-<option value="60">60 MCQ Exam</option>
-<option value="50">50 MCQ Exam</option>
-<option value="30">30 MCQ Exam</option>
-<option value="25">25 MCQ Exam</option>
+<label style="grid-column:1/-1">Practice Option<select class="search" id="qbCount" onchange="qbRefresh()">
+<option value="25">Practice 25 Questions</option>
+<option value="50">Practice 50 Questions</option>
+<option value="100">Practice 100 Questions</option>
+<option value="all">📚 Practice All Questions (সব প্রশ্ন)</option>
 </select></label>
 </div>
 <p class="muted" id="qbInfo" style="font-weight:700"></p>
-<button class="btn gold" style="text-align:center" onclick="qbStart()">⏱️ Question Bank Exam শুরু করো</button></div>
+<button class="btn gold" style="text-align:center;justify-content:center" onclick="qbStart()">🗂️ Question Bank Practice শুরু করো</button></div>
+
+<div class="card" style="border:3px solid #1d4e89"><h2>📊 Topic Analysis Practice</h2>
+<p class="muted" style="margin-top:0">বিগত বছরের প্রশ্ন <b>analysis</b> করে topic অনুযায়ী সাজানো হয়েছে — কোন topic থেকে <b>কতবার</b> প্রশ্ন এসেছে দেখো, তারপর সেই topic-এর <b>আগের বছরের প্রশ্ন + একই topic-এর অন্য related প্রশ্ন</b> practice করো। উত্তর দিলেই explanation, progress save হবে।</p>
+<div class="qbgrid">
+<label>বিশ্ববিদ্যালয়<select class="search" id="taUni" onchange="taUniChange()"></select></label>
+<label>ইউনিট / Bank<select class="search" id="taUnit" onchange="taFillSubjects()"></select></label>
+<label>বিষয়<select class="search" id="taSubject" onchange="taFillTopics()"></select></label>
+<label>Practice সংখ্যা<select class="search" id="taCount" onchange="taRefresh()">
+<option value="30">30 MCQ</option>
+<option value="20">20 MCQ</option>
+<option value="50">50 MCQ</option>
+<option value="all">সব প্রশ্ন</option>
+</select></label>
+<label style="grid-column:1/-1">Topic (বেশি আসা topic আগে)<select class="search" id="taTopic" onchange="taRefresh()"></select></label>
+</div>
+<div id="taTop" style="margin:8px 0"></div>
+<p class="muted" id="taInfo" style="font-weight:700"></p>
+<button class="btn navy" style="text-align:center;justify-content:center" onclick="taStart()">📊 Topic Practice শুরু করো</button></div>
 
 <div class="card"><span class="badge gold">⭐ সম্পূর্ণ ফ্রি • Paid App-এর সব ফিচার</span>
 <p class="muted" style="margin:10px 0 0">Previous Year প্রশ্ন (year label-সহ), Timer-সহ <b>Model Test</b>, Subject Practice, ব্যাখ্যা, Progress Tracking — সব এক অ্যাপে। Offline-ও চলে, progress phone-এই save থাকে।</p></div>
@@ -144,6 +160,16 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:8px 16px 20px;l
 
 <div class="card" style="border:3px solid var(--maroon)"><h2>⏱️ Model Test Exam Panel</h2>
 <p class="muted" style="margin-top:0">Timer + negative marking (−0.25) সহ আসল পরীক্ষার মতো exam। শেষে result, subject-wise breakdown ও wrong review।</p>
+<label style="font-weight:700">⏱️ Exam Time (নিজের মতো বদলাও)
+<select class="search" id="timePer" onchange="timeOptionChange()">
+<option value="45">45 sec/MCQ (default, আসল পরীক্ষার মতো)</option>
+<option value="30">30 sec/MCQ (fast practice)</option>
+<option value="60">60 sec/MCQ</option>
+<option value="90">90 sec/MCQ (ধীরে practice)</option>
+<option value="custom">Custom — মোট minute নিজে দাও</option>
+</select></label>
+<input class="search hide" id="timeCustomMin" type="number" min="1" max="600" inputmode="numeric" placeholder="মোট কত minute? যেমন: 60" onchange="timeOptionChange()">
+<p class="muted" style="margin:2px 0 8px">এই time Model Test, Daily Subject Exam আর Previous Year Exam-এ লাগবে। Daily Live রাত ৯টা–৯:৩০ fixed।</p>
 <button class="btn gold" onclick="startMock('full')">🏆 Full Model Test <small id="fullMockInfo"></small></button>
 <button class="btn" onclick="startMock('prev')">📜 Previous Year Model Test <small>আসল প্রশ্ন থেকে</small></button>
 <button class="btn green" onclick="startDailySubject()">📅 Daily Subject Exam <small id="dailySubjInfo"></small></button>
@@ -250,8 +276,10 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:8px 16px 20px;l
 <div class="stat"><b id="adTotalVisits">—</b>Total Visit</div>
 <div class="stat"><b id="adTodayVisits">—</b>Ajker Visit</div>
 <div class="stat"><b id="adRequests">—</b>আবদার</div>
+<div class="stat"><b id="adGuestResults">—</b>Guest Result</div>
 </div>
 <h3>📅 Last 7 Din</h3><div id="adLast7"></div>
+<h3>👤 Guest Result List (login chara exam)</h3><div id="adGuestList"></div>
 <h3>🆘 Complain List</h3><div id="adComplaintList"></div>
 <h3>💌 আবদার List</h3><div id="adRequestList"></div>
 <button class="btn2" onclick="refreshAdmin()">🔄 Refresh</button>
@@ -478,9 +506,17 @@ async function saveResult(score,right,wrong,skip){
  try{const rs=JSON.parse(localStorage.getItem('va-results'))||[];
   rs.push({title:examTitle,score:score,total:queue.length,correct:right,wrong:wrong,skipped:skip,unit:UNIT,at:Date.now()});
   localStorage.setItem('va-results',JSON.stringify(rs.slice(-100)))}catch(e){}
- if(!SESSION||!SESSION.user)return;
- try{await fetch(SB_URL+'/rest/v1/du_results',{method:'POST',headers:sbHeaders(true),
-  body:JSON.stringify({user_id:SESSION.user.id,unit:UNIT,exam_title:examTitle,score:score,total:queue.length,correct:right,wrong:wrong,skipped:skip})})}catch(e){}
+ try{
+  if(SESSION&&SESSION.user){
+   await fetch(SB_URL+'/rest/v1/du_results',{method:'POST',headers:sbHeaders(true),
+    body:JSON.stringify({user_id:SESSION.user.id,unit:UNIT,exam_title:examTitle,score:score,total:queue.length,correct:right,wrong:wrong,skipped:skip})});
+  }else{
+   /* Login chara exam: guest result admin-e dekha jabe (visitor_id shoho) */
+   await fetch(SB_URL+'/rest/v1/du_guest_results',{method:'POST',
+    headers:{...sbHeaders(false),'Prefer':'return=minimal'},
+    body:JSON.stringify({visitor_id:getVisitorId(),name:'Guest',unit:UNIT,exam_title:examTitle,score:score,total:queue.length,correct:right,wrong:wrong,skipped:skip})});
+  }
+ }catch(e){}
 }
 async function initAuth(){
  // Google OAuth redirect: tokens in URL hash
@@ -621,13 +657,14 @@ function refreshHome(){
   `<div class="unit ${k===UNI?'on':''}" onclick="setUni('${k}')"><div class="ic">${UNIS[k].icon}</div><b>${UNIS[k].en}</b><span>${UNIS[k].name}</span></div>`).join('');
  $('unitSel').innerHTML=Object.keys(UNITS).filter(k=>UNITS[k].uni===UNI).map(k=>
   `<div class="unit ${k===UNIT?'on':''}" onclick="setUnit('${k}')"><div class="ic">${UNITS[k].icon}</div><b>${UNITS[k].name}</b><span>${UNITS[k].en}</span></div>`).join('');
- qbInit();
+ qbInit();taInit();
  $('unitDesc').textContent=u.desc;
  $('hsTotal').textContent='📚 '+ALL_Q.length+' MCQ';
  $('hsUnit').textContent=u.icon+' '+(u.label||u.name)+' • 📜 '+years().length+' বছর';
  const patTotal=Object.values(u.pattern).reduce((a,b)=>a+b,0);
- $('fullMockInfo').textContent=patTotal+' MCQ • '+u.minutes+' min • −0.25';
- $('patternNote').textContent='Distribution (আসল পরীক্ষার মতো): '+subjKeys().map(s=>u.subjects[s]+' '+u.pattern[s]).join(' + ')+' = '+patTotal+' MCQ, সময় '+(patTotal*0.75)+' মিনিট (প্রশ্নপ্রতি 45 সেকেন্ড), ভুল উত্তরে −0.25।';
+ timeOptionInit();
+ $('fullMockInfo').textContent=patTotal+' MCQ • ⏱️ '+examTimeLabel(patTotal)+' • −0.25';
+ $('patternNote').textContent='Distribution (আসল পরীক্ষার মতো): '+subjKeys().map(s=>u.subjects[s]+' '+u.pattern[s]).join(' + ')+' = '+patTotal+' MCQ, সময় ⏱️ '+examTimeLabel(patTotal)+', ভুল উত্তরে −0.25।';
  $('subjTests').innerHTML=subjKeys().map(s=>{
   const n=Math.min(25,subjCount(s));
   return `<button class="btn2" style="flex:1 1 30%" onclick="startMock('${s}')">${u.subjects[s]} Test<br><small>${n} MCQ</small></button>`}).join('');
@@ -683,33 +720,37 @@ function qbFillYears(){
  const subs=bankSubjects(bank);
  $('qbSubject').innerHTML='<option value="">সব বিষয়</option>'+subs.map(s=>`<option value="${s}">${UNITS[bank].subjects[s]||s}</option>`).join('');
  qbRefresh()}
+function qbPoolUnique(bank,year,subject){
+ const seen=new Set();
+ return bankPool(bank,year,subject).filter(q=>{
+  const k=q.q.trim().toLowerCase().replace(/\s+/g,' ');
+  if(seen.has(k))return false;seen.add(k);return true})}
 function qbRefresh(){
  const bank=$('qbUnit').value;if(!bank)return;
  if($('qbYear').dataset.bank!==bank){$('qbYear').dataset.bank=bank;qbFillYears();return}
  const year=$('qbYear').value,subject=$('qbSubject').value,modeC=$('qbCount').value;
- const pool=bankPool(bank,year,subject);
- const n=modeC==='full'?pool.length:Math.min(parseInt(modeC),pool.length);
- const mins=Math.round(n*0.75*10)/10;
+ const pool=qbPoolUnique(bank,year,subject);
+ const n=modeC==='all'?pool.length:Math.min(parseInt(modeC),pool.length);
  $('qbInfo').textContent=pool.length
-  ?`🗂️ Bank-এ ${pool.length} MCQ আছে • Exam হবে ${n} MCQ • ⏱️ ${mins} মিনিট • −0.25 Negative`
+  ?`🗂️ Bank-এ ${pool.length} MCQ আছে • Practice হবে ${n} MCQ${modeC==='all'?' (সব প্রশ্ন)':' (random set, প্রত্যেকবার আলাদা)'} • Timer নেই • উত্তর দিলেই explanation`
   :'⚠️ এই bank-এ এখনো প্রশ্ন যোগ হয়নি। অন্য university/unit/year বেছে নাও।'}
 function qbStart(){
  const bank=$('qbUnit').value,year=$('qbYear').value,subject=$('qbSubject').value,modeC=$('qbCount').value;
- let pool=bankPool(bank,year,subject);
- if(!year){const seen=new Set();pool=pool.filter(q=>{const k=q.q.trim().toLowerCase();if(seen.has(k))return false;seen.add(k);return true})}
+ const pool=qbPoolUnique(bank,year,subject);
  if(!pool.length){alert('এই question bank-এ এখনো প্রশ্ন নেই। অন্য bank বেছে নাও।');return}
  qbConfig={bank,year,subject,modeC};
  UNIT=bank;UNI=UNITS[bank].uni;
  try{localStorage.setItem('du-unit',UNIT);localStorage.setItem('va-uni',UNI)}catch(e){}
  rebuildIndex();
- mode='exam';lastMockKind='qbank';answers={};idx=0;
- const n=modeC==='full'?pool.length:Math.min(parseInt(modeC),pool.length);
- queue=modeC==='full'?shuffle(pool):shuffle(pool).slice(0,n);
+ clearInterval(timerInt);
+ mode='practice';lastMockKind='qbank';answers={};idx=0;
+ const n=modeC==='all'?pool.length:Math.min(parseInt(modeC),pool.length);
+ queue=shuffle(pool).slice(0,n);
+ queue.forEach(q=>{BY_ID[q.id]=q});
  mockQs=queue;
- examTitle='🗂️ Question Bank Exam — '+(UNITS[bank].label||UNITS[bank].name)
+ examTitle='🗂️ Question Bank Practice — '+(UNITS[bank].label||UNITS[bank].name)
   +(year?' '+year:' (সব বছর)')+(subject?' • '+(UNITS[bank].subjects[subject]||subject):'')
-  +(modeC==='100'?' • 100 MCQ Mode':modeC==='full'?' • Full Bank':' • '+n+' MCQ');
- startTimer(n*45);
+  +(modeC==='all'?' • Practice All Questions':' • Practice '+n+' Questions');
  show('quiz');renderQ()}
 function retryExam(){if(lastMockKind==='daily-subject'){startDailySubject();return}
  if(lastMockKind==='qbank'&&qbConfig){
@@ -717,6 +758,239 @@ function retryExam(){if(lastMockKind==='daily-subject'){startDailySubject();retu
   $('qbUnit').value=qbConfig.bank;$('qbYear').dataset.bank='';qbFillYears();
   $('qbYear').value=qbConfig.year;$('qbSubject').value=qbConfig.subject;$('qbCount').value=qbConfig.modeC;
   qbStart()}else startMock(lastMockKind)}
+/* TOPIC-ANALYSIS-START */
+/* Bigoto bosor-er proshno analysis: subject + keyword diye topic grouping.
+   Frequency = previous year-e oi topic theke kotobar proshno eseche.
+   Related = practice bank-er eki topic-er onno proshno. */
+const TOPIC_RULES={
+ bangla:[
+  ['bn-literature','সাহিত্য: গদ্য, পদ্য ও রচনা','গল্পে|কবিতা|রচনা|উপন্যাস|নাটক|প্রবন্ধ|লেখক|কবি|চরিত্র|উক্তি|ছন্দ|অলংকার|সাহিত্য|নজরুল|রবীন্দ্র|রোকেয়া|শূন্যস্থান'],
+  ['bn-phonetics','ধ্বনি ও উচ্চারণ','উচ্চারণ|ধ্বনি|স্বরবর্ণ|ব্যঞ্জন|ণত্ব|ষত্ব|বর্ণমালা|অক্ষর|বিপ্রকর্ষ|সমীভবন|অপিনিহিতি'],
+  ['bn-spelling','বানান ও যতিচিহ্ন','বানান|যতিচিহ্ন|বিরাম|শুদ্ধ|অশুদ্ধ|আভিধানিক'],
+  ['bn-vocab','শব্দার্থ ও শব্দভাণ্ডার','অর্থ|সমার্থক|বিপরীত|এককথা|এক কথা|বাগধারা|প্রবাদ|পারিভাষিক|উৎস|তৎসম|তদ্ভব|বিদেশি|শব্দটি|কোন ভাষা|ভাষা থেকে'],
+  ['bn-grammar','ব্যাকরণ','সন্ধি|সমাস|কারক|বিভক্তি|উপসর্গ|প্রত্যয়|ধাতু|ক্রিয়া|বিশেষ্য|বিশেষণ|সর্বনাম|অব্যয়|বাক্য|পদ প্রকরণ|লিঙ্গ|বচন|পুরুষ|কাল|সম্বোধন|নিপাতন']],
+ english:[
+  ['en-vocab','Vocabulary: Synonym, Antonym, Idiom','synonym|antonym|meaning|means|idiom|phrase|spelling|misspelled|one word|closest|opposite|expression'],
+  ['en-literature','English Literature','shakespeare|poet|poem|novel|playwright|author of|written by|figure of speech|metaphor|simile|personification'],
+  ['en-reading','Reading Comprehension','passage|according to|the writer|the author|refer to|refers to|main purpose'],
+  ['en-grammar','Grammar & Sentence','tense|verb|preposition|article|pronoun|adjective|adverb|clause|passive|narration|indirect speech|reported|conditional|correct sentence|correct option|incorrect|interjection|punctuation|question from|—|--|___']],
+ gk:[
+  ['gk-mental','মানসিক দক্ষতা ও যুক্তি','কোড|সিরিজ|শতকরা|অনুপাত|গড়|লাভ|ক্ষতি|সংখ্যা|ভিন্ন|ছক্কা|সম্ভাবনা|কীভাবে লেখা|লেখা হ|coded|series|odd one'],
+  ['gk-liberation','মুক্তিযুদ্ধ, স্বাধীনতা ও সংবিধান','মুক্তিযুদ্ধ|স্বাধীনতা|সংবিধান|অনুচ্ছেদ|বঙ্গবন্ধু|শেখ মুজিব|ভাষা আন্দোলন|১৯৭১|1971|জাতীয় সনদ'],
+  ['gk-sports-award','খেলাধুলা ও পুরস্কার','ক্রিকেট|ফুটবল|অলিম্পিক|বিশ্বকাপ|পুরস্কার|নোবেল|পদক|চ্যাম্পিয়ন'],
+  ['gk-science','বিজ্ঞান ও প্রযুক্তি','বিজ্ঞান|প্রযুক্তি|মহাকাশ|নাসা|nasa|কম্পিউটার|ইন্টারনেট|আবিষ্কার|উপগ্রহ|কৃত্রিম বুদ্ধিমত্তা'],
+  ['gk-geography','ভূগোল ও পরিবেশ','নদী|জেলা|পাহাড়|দ্বীপ|সমুদ্র|মহাসাগর|জলবায়ু|পরিবেশ|ভূমিকম্প|রাজধানী|সীমানা|অবস্থিত'],
+  ['gk-economy','অর্থনীতি ও ব্যবসা','অর্থনীতি|ব্যাংক|বাজেট|মুদ্রা|রপ্তানি|আমদানি|জিডিপি|gdp|শিল্প|কৃষি|পাট|জনসংখ্যা|দরিদ্র|জরিপ|আয় ও ব্যয়'],
+  ['gk-history','ইতিহাস ও ঐতিহ্য','ইতিহাস|সাম্রাজ্য|রাজা|সুলতান|মুঘল|ব্রিটিশ|প্রাচীন|ঐতিহ্য|স্থাপত্য|মসজিদ|দুর্গ|সভ্যতা|ফ্যাসিবাদ|তত্ত্বের প্রবক্তা'],
+  ['gk-culture','শিল্প, সাহিত্য ও সংস্কৃতি','গান|কবি|লেখক|চলচ্চিত্র|সাহিত্য|বইটির|উপন্যাস|চিত্রশিল্প'],
+  ['gk-bangladesh','বাংলাদেশ বিষয়াবলি','বাংলাদেশ|ঢাকা|জাতীয়|সরকার|প্রধানমন্ত্রী|রাষ্ট্রপতি|সংসদ'],
+  ['gk-international','আন্তর্জাতিক বিষয়াবলি','জাতিসংঘ|বিশ্ব|আন্তর্জাতিক|সংস্থা|brics|দেশ|চুক্তি|যুদ্ধ|প্রেসিডেন্ট|অঞ্চল|গ্লোবাল|ইসরাইল|হামাস|রাশিয়া|ইউক্রেন|যুক্তরাষ্ট্র']],
+ physics:[
+  ['ph-electronics','ইলেকট্রনিক্স ও সেমিকন্ডাক্টর','গেট|gate|ট্রানজিস্টর|ডায়োড|সেমিকন্ডাক্টর|বাইনারি|লজিক'],
+  ['ph-modern','আধুনিক পদার্থবিজ্ঞান','প্রোটন|নিউট্রন|ইলেকট্রন|ফোটন|আপেক্ষিক|কোয়ান্টাম|তেজস্ক্রিয়|নিউক্লিয়াস|শক্তিস্তর'],
+  ['ph-optics','আলোক ও অপটিক্স','আলো|লেন্স|দর্পণ|প্রতিসর|অপবর্তন|ব্যতিচার|ঝাঁঝরি|ডোরা|তরঙ্গদৈর্ঘ্য'],
+  ['ph-thermo','তাপ ও তাপগতিবিদ্যা','তাপ|তাপমাত্রা|গ্যাস|চাপ|আয়তন|এনট্রপি|কার্নো|আদর্শ গ্যাস'],
+  ['ph-electricity','তড়িৎ ও চুম্বক','তড়িৎ|বিদ্যুৎ|রোধ|ভোল্ট|অ্যাম্পিয়ার|চুম্বক|ধারক|বর্তনী|ওহম|Ω|কুলম্ব'],
+  ['ph-wave','তরঙ্গ ও শব্দ','তরঙ্গ|শব্দ|কম্পাঙ্ক|পর্যায়কাল|বিস্তার|অনুনাদ'],
+  ['ph-gravity','মহাকর্ষ ও পর্যায়বৃত্ত গতি','মহাকর্ষ|অভিকর্ষ|দোলক|দোলন|কক্ষপথ|উপগ্রহ|কেন্দ্রমুখী'],
+  ['ph-work','কাজ, শক্তি ও ক্ষমতা','কাজ|শক্তি|ক্ষমতা|গতিশক্তি|বিভবশক্তি|ভরবেগ'],
+  ['ph-motion','বল ও গতি','বল|বেগ|ত্বরণ|দ্রুতি|সরণ|ঘর্ষণ|প্রাস|কণা|নিউটন'],
+  ['ph-vector','ভেক্টর ও পরিমাপ','ভেক্টর|পরিমাপ|একক|মাত্রা|ত্রুটি']],
+ chemistry:[
+  ['ch-equilibrium','রাসায়নিক সাম্য ও বিক্রিয়ার হার','kp|kc|সাম্য|বিক্রিয়ার হার|সক্রিয়ণ'],
+  ['ch-atomic','পরমাণু, বর্ণালী ও কোয়ান্টাম','বর্ণালী|রিডবার্গ|কণাগুলো|পরমাণু|ইলেকট্রন|প্রোটন|নিউট্রন'],
+  ['ch-reaction','বিক্রিয়া ও বিকারক','বিকারক|বিক্রিয়া|পরিবর্তনের জন্য|অসামঞ্জস্যকরণ'],
+  ['ch-organic','জৈব রসায়ন','জৈব|অ্যালকেন|অ্যালকিন|অ্যালকাইন|অ্যালকোহল|কার্বক্সিলিক|এস্টার|অ্যামিন|বেনজিন|টোটোমার|ব্রোমিন দ্রবণ|ch₃|ch3|c₆h'],
+  ['ch-quantitative','পরিমাণগত রসায়ন ও টাইট্রেশন','টাইট্রেশন|নির্দেশক|মোলার|ঘনমাত্রা|প্রমাণ দ্রবণ|আয়তন|মোল|শতকরা|দ্রাব্যতা|কী পরিমাণ|গ্রাম'],
+  ['ch-acid','অ্যাসিড-ক্ষার ও pH','অ্যাসিড|ক্ষার|ph|বাফার|লবণ|হাইড্রোলাইসিস'],
+  ['ch-electro','তড়িৎ রসায়ন ও জারণ-বিজারণ','জারণ|বিজারণ|তড়িৎ|কোষ|ইলেকট্রোড|বিভব'],
+  ['ch-bonding','পর্যায় সারণি, অরবিটাল ও বন্ধন','অরবিটাল|পর্যায়|মৌল|বন্ধন|ডাইপোল|সংকর|ইলেকট্রন বিন্যাস|আয়নিক|সমযোজী|সমইলেকট্রন'],
+  ['ch-gas','গ্যাস ও পদার্থের অবস্থা','গ্যাস|চাপ|তাপমাত্রা|ব্যাপন|তরল|কঠিন'],
+  ['ch-lab','ল্যাব ও পরিবেশ রসায়ন','ল্যাব|নিরাপত্তা|পরিবেশ|দূষণ|ব্যবহার করা হয়|বায়ুমণ্ডল|ওজোন|গ্রিনহাউস']],
+ math:[
+  ['ma-calculus','অন্তরীকরণ ও যোগজীকরণ','অন্তরজ|যোগজ|dy/dx|d/dx|∫|লিমিট|limit|lim\\(|ক্ষেত্রফল.*বক্র|বক্ররেখা'],
+  ['ma-function','ফাংশন ও ডোমেন-রেঞ্জ','ফাংশন|f\\(x\\)|ডোমেন|রেঞ্জ'],
+  ['ma-complex','জটিল সংখ্যা','জটিল|i\\^|মডুলাস|আর্গুমেন্ট|ω|পরম মান'],
+  ['ma-matrix','ম্যাট্রিক্স ও নির্ণায়ক','ম্যাট্রিক্স|নির্ণায়ক|matrix|determinant|det\\('],
+  ['ma-probability','বিন্যাস, সমাবেশ ও সম্ভাবনা','সম্ভাবনা|বিন্যাস|সমাবেশ|গড়|মধ্যক|প্রচুরক|ভেদাঙ্ক|কমিটি|উপায়ে'],
+  ['ma-trigonometry','ত্রিকোণমিতি','sin|cos|tan|ত্রিভুজ|কোণ|∠|ডিগ্রি|°'],
+  ['ma-conic','কনিক ও বৃত্ত','কনিক|বৃত্ত|পরাবৃত্ত|উপবৃত্ত|অধিবৃত্ত|নিয়ামক|x²\\+y²'],
+  ['ma-coordinate','স্থানাঙ্ক জ্যামিতি','স্থানাঙ্ক|সরলরেখা|ঢাল|বিন্দু|দূরত্ব|অক্ষ'],
+  ['ma-vector','ভেক্টর, স্থিতি ও গতিবিদ্যা','ভেক্টর|বল|লব্ধি|বেগ|ত্বরণ|মুক্তভাবে|পড়ন্ত|î|ĵ|k̂|পরস্পর লম্ব'],
+  ['ma-algebra','বীজগণিত ও সমীকরণ','সমীকরণ|মূল|বহুপদ|দ্বিঘাত|সূচক|লগারিদম|log|ln|ধারা|শ্রেণি|অসমতা|বিস্তৃতি|সহগ']],
+ biology:[
+  ['bi-genetics','কোষ, জিন ও বংশগতি','কোষ|জিন|dna|rna|নিউক্লিক|ক্রোমোজোম|বংশগতি|বর্ণান্ধ|অপারেটর|প্রোমোটর|মিয়োসিস|মাইটোসিস|ফিনোটাইপ|জিনোটাইপ|ক্রসে'],
+  ['bi-biotech','জীবপ্রযুক্তি','জীবপ্রযুক্তি|টিস্যু কালচার|প্লাজমিড|রিকম্বিন্যান্ট|ক্লোন|gmo|রেস্ট্রিকশন'],
+  ['bi-microbe','অণুজীব ও রোগ','ব্যাকটেরিয়া|ভাইরাস|ছত্রাক|রোগ|সংক্রমণ|টিকা|হেপাটাইটিস|কৃমি|পনির'],
+  ['bi-human','মানব শারীরস্থান','মানব|হৃৎপিণ্ড|রক্ত|ফুসফুস|যকৃৎ|বৃক্ক|সারফেকটেন্ট|হরমোন|স্নায়ু|পেশি|হাড়|এনজাইম|পরিপাক|আমিষ'],
+  ['bi-plant','উদ্ভিদবিজ্ঞান','উদ্ভিদ|পাতা|মূল|কাণ্ড|সালোক|গ্লাইকোলাইসিস|ফুল|বীজ|পরাগ|হ্যাচ|ক্যালভিন|চক্রে co'],
+  ['bi-animal','প্রাণী ও শ্রেণিবিন্যাস','প্রাণী|অমেরুদণ্ডী|মেরুদণ্ডী|পতঙ্গ|মাছ|পাখি|স্তন্যপায়ী|জীবন চক্র|সাপ|শাখায়'],
+  ['bi-ecology','পরিবেশ ও জীববৈচিত্র্য','পরিবেশ|বাস্তুতন্ত্র|জীববৈচিত্র্য|খাদ্য শৃঙ্খল|উভচর']],
+ accounting:[
+  ['ac-statement','আর্থিক বিবরণী ও অনুপাত','আর্থিক বিবরণী|অনুপাত|চলতি সম্পদ|চলতি মূলধন|ত্বরিত|নিট লাভ|মোট লাভ'],
+  ['ac-partnership','অংশীদারি ও কোম্পানি হিসাব','অংশীদার|কোম্পানি|শেয়ার|মুনাফা বন্টন'],
+  ['ac-cost','ব্যয় ও উৎপাদন হিসাব','ব্যয়|পরিবর্তনশীল|স্থির ব্যয়|পণ্যের খরচ|উৎপাদন'],
+  ['ac-cycle','জাবেদা, খতিয়ান ও হিসাবচক্র','জাবেদা|খতিয়ান|সমাপনী|ব্যালেন্স|রেওয়ামিল'],
+  ['ac-asset','সম্পদ, অবচয় ও মজুদ','সম্পদ|অবচয়|মজুদ|মজুদপণ্য|দায়'],
+  ['ac-principle','হিসাব সমীকরণ ও নীতি','হিসাব সমীকরণ|লেনদেন|হিসাববিজ্ঞান|নীতি|ধারণা']],
+ management:[
+  ['mg-leadership','নেতৃত্ব, প্রেষণা ও মানবসম্পদ','নেতৃত্ব|প্রেষণা|মানব সম্পদ|কর্মী|অনুসারি'],
+  ['mg-planning','পরিকল্পনা, সংগঠন ও নিয়ন্ত্রণ','পরিকল্পনা|কর্মসূচি|সাংগঠনিক|কাঠামো|নিয়ন্ত্রণ|সমন্বয়|কর্তৃত্ব'],
+  ['mg-organization','ব্যবসায় সংগঠন ও মালিকানা','সমবায়|এক-মালিকানা|অংশীদারি|কোম্পানি|প্রতিষ্ঠান|ব্যবসায়ের'],
+  ['mg-marketing','বিপণন ব্যবস্থাপনা','বিপণন|বাজার|পণ্য|মূল্য নির্ধারণ|প্রচার'],
+  ['mg-environment','ব্যবসায় পরিবেশ ও নৈতিকতা','পরিবেশ|নৈতিকতা|সামাজিক দায়বদ্ধতা'],
+  ['mg-concept','ব্যবস্থাপনার ধারণা ও ইতিহাস','ব্যবস্থাপনা|বৈজ্ঞানিক ব্যবস্থাপনা|জনক|টেইলর|ফেয়ল']],
+ finance:[
+  ['fi-bank','ব্যাংক ও আর্থিক প্রতিষ্ঠান','ব্যাংক|কেন্দ্রীয় ব্যাংক|ঋণ নিয়ন্ত্রণ|আর্থিক প্রতিষ্ঠান'],
+  ['fi-insurance','বিমা ও ঝুঁকি','বিমা|ঝুঁকি|ক্ষতিপূরণ|প্রিমিয়াম'],
+  ['fi-investment','বিনিয়োগ ও মূলধন বাজেট','প্রকল্প|নিট বর্তমান মূল্য|আন্তঃআয়ের হার|মূলধন ব্যয়|বিনিয়োগ'],
+  ['fi-timevalue','অর্থের সময়মূল্য','বর্তমান মূল্য|ভবিষ্যৎ মূল্য|সুদের হার|বার্ষিক বৃত্তি'],
+  ['fi-securities','সিকিউরিটিজ ও পুঁজিবাজার','সিকিউরিটিজ|শেয়ার|বন্ড|পুঁজিবাজার|স্টক'],
+  ['fi-negotiable','হস্তান্তরযোগ্য দলিল','হস্তান্তরযোগ্য|চেক|বিনিময় বিল|প্রতিশ্রুতি পত্র'],
+  ['fi-marketing','বিপণন','বিপণন|বাজার বিভক্তি|পণ্যের জীবনচক্র|মূল্য নির্ধারণ']],
+ ict:[
+  ['ict-programming','প্রোগ্রামিং ও ফ্লোচার্ট','প্রোগ্রাম|printf|for \\(|c ভাষা|ফ্লোচার্ট|ডিবাগ|ভুলত্রুটি|অ্যালগরিদম'],
+  ['ict-database','ডেটাবেজ','ডেটাবেজ|database|প্রাইমারি-কী|প্রাইমারি কী|sql|টেবিল'],
+  ['ict-web','ওয়েব ও HTML','html|ওয়েব|ওয়েবসাইট|url|ব্রাউজার'],
+  ['ict-network','নেটওয়ার্ক ও যোগাযোগ','নেটওয়ার্ক|মোবাইল|lte|ডাটা|ডিভাইস|রাউটার|সুইচ|ব্যান্ডউইথ'],
+  ['ict-number','সংখ্যা পদ্ধতি ও লজিক গেট','বাইনারি|অক্টাল|হেক্সাডেসিমাল|লজিক গেট|বুলিয়ান'],
+  ['ict-basic','কম্পিউটার মৌলিক','কম্পিউটার|সিপিইউ|cpu|মেমোরি|ইনপুট|আউটপুট']],
+ economics:[
+  ['ec-micro','ব্যষ্টিক অর্থনীতি','স্থিতিস্থাপকতা|চাহিদা|যোগান|বাজার|দাম'],
+  ['ec-macro','সামষ্টিক অর্থনীতি','সামষ্টিক|জিডিপি|gdp|ভোগ অপেক্ষক|জাতীয় আয়|মুদ্রাস্ফীতি']],
+ geography:[
+  ['ge-physical','প্রাকৃতিক ভূগোল','জোয়ার|এল নিনো|জলবায়ু|ভূমিকম্প|আগ্নেয়গিরি'],
+  ['ge-bangladesh','বাংলাদেশের ভূগোল','নদী|তিস্তা|জেলা|বাংলাদেশ']]
+};
+const TOPIC_CACHE={};
+function topicNorm(q){return String(q&&q.q||'').trim().toLowerCase().replace(/\s+/g,' ')}
+function topicFor(q){
+ const rules=TOPIC_RULES[q.subject]||[];
+ const text=(String(q.q||'')+' '+((q.opts||[]).join(' '))).toLowerCase();
+ for(const r of rules){try{if(new RegExp(r[2],'i').test(text))return r[0]}catch(e){}}
+ return q.subject+'-other';
+}
+function topicLabel(bank,subject,key){
+ const r=(TOPIC_RULES[subject]||[]).find(x=>x[0]===key);
+ if(r)return r[1];
+ const s=(UNITS[bank]&&UNITS[bank].subjects[subject])||subject;
+ return s+' — অন্যান্য Topic';
+}
+function topicPrevious(bank,subject){
+ const d=DATA[bank]||{previous:{}};const out=[];
+ Object.keys(d.previous||{}).forEach(y=>{((d.previous[y]||{})[subject]||[]).forEach(q=>out.push(q))});
+ return out;
+}
+function topicPracticeAll(subject){
+ const out=[];
+ Object.keys(DATA).forEach(bank=>{(((DATA[bank]||{}).practice||{})[subject]||[]).forEach(q=>out.push({bank:bank,q:q}))});
+ return out;
+}
+function topicAnalysis(bank,subject){
+ const ck=bank+'|'+subject;
+ if(TOPIC_CACHE[ck])return TOPIC_CACHE[ck];
+ const prev=topicPrevious(bank,subject);
+ const practice=topicPracticeAll(subject);
+ const map={};
+ prev.forEach(q=>{
+  const k=topicFor(q);
+  if(!map[k])map[k]={key:k,label:topicLabel(bank,subject,k),prevCount:0,years:{},relatedCount:0,prevNorm:{}};
+  map[k].prevCount++;if(q.year)map[k].years[q.year]=1;map[k].prevNorm[topicNorm(q)]=1;
+ });
+ Object.values(map).forEach(t=>{
+  const seen={};
+  practice.forEach(x=>{
+   if(topicFor(x.q)!==t.key)return;
+   const n=topicNorm(x.q);
+   if(t.prevNorm[n]||seen[n])return;
+   seen[n]=1;t.relatedCount++;
+  });
+  t.yearCount=Object.keys(t.years).length;
+  t.uniquePrev=Object.keys(t.prevNorm).length;
+ });
+ const list=Object.values(map).sort((a,b)=>b.prevCount-a.prevCount||b.yearCount-a.yearCount||a.label.localeCompare(b.label));
+ TOPIC_CACHE[ck]=list;
+ return list;
+}
+function topicPracticePool(bank,subject,key){
+ const prevAll=topicPrevious(bank,subject).filter(q=>topicFor(q)===key);
+ const seen={};const previous=[];
+ prevAll.forEach(q=>{const n=topicNorm(q);if(!seen[n]){seen[n]=1;previous.push(q)}});
+ const related=[];
+ /* eki bank-er practice age, tarpor onno bank-er eki subject/topic practice */
+ topicPracticeAll(subject).sort((a,b)=>(a.bank===bank?0:1)-(b.bank===bank?0:1)).forEach(x=>{
+  if(topicFor(x.q)!==key)return;
+  const n=topicNorm(x.q);
+  if(seen[n])return;
+  seen[n]=1;related.push(x.q);
+ });
+ return {previous:previous,related:related,prevOccurrences:prevAll.length};
+}
+/* TOPIC-ANALYSIS-END */
+let taReady=false;
+function taInit(){
+ const tu=$('taUni');if(!tu)return;
+ if(!taReady){taReady=true;
+  tu.innerHTML=Object.keys(UNIS).map(k=>`<option value="${k}">${UNIS[k].icon} ${UNIS[k].name} (${UNIS[k].en})</option>`).join('');
+  tu.value=UNI;taFillUnits();return}
+ taRefresh()}
+function taFillUnits(){
+ const uni=$('taUni').value;
+ const banks=Object.keys(UNITS).filter(k=>UNITS[k].uni===uni);
+ $('taUnit').innerHTML=banks.map(k=>`<option value="${k}">${UNITS[k].icon} ${UNITS[k].name} (${UNITS[k].en})</option>`).join('');
+ if(banks.includes(UNIT))$('taUnit').value=UNIT;
+ taFillSubjects()}
+function taUniChange(){taFillUnits()}
+function taFillSubjects(){
+ const bank=$('taUnit').value;if(!bank)return;
+ const subs=bankSubjects(bank);
+ $('taSubject').innerHTML=subs.map(s=>`<option value="${s}">${UNITS[bank].subjects[s]||s}</option>`).join('');
+ taFillTopics()}
+function taFillTopics(){
+ const bank=$('taUnit').value,subject=$('taSubject').value;
+ if(!bank||!subject)return;
+ const list=topicAnalysis(bank,subject);
+ $('taTopic').innerHTML=list.map(t=>
+  `<option value="${t.key}">${esc(t.label)} — ${t.prevCount} বার এসেছে (${t.yearCount} বছর)</option>`).join('');
+ $('taTop').innerHTML=list.length?('<p class="muted" style="margin:4px 0"><b>🔥 বেশি আসা Topic:</b></p>'+
+  list.slice(0,6).map(t=>`<button class="btn2" style="width:auto;margin:3px;padding:9px 12px" onclick="taPick('${t.key}')">${esc(t.label)} <b>(${t.prevCount} বার)</b></button>`).join('')):'';
+ taRefresh()}
+function taPick(key){$('taTopic').value=key;taRefresh()}
+function taRefresh(){
+ const bank=$('taUnit')&&$('taUnit').value,subject=$('taSubject')&&$('taSubject').value,key=$('taTopic')&&$('taTopic').value;
+ if(!bank||!subject||!key)return;
+ const t=topicAnalysis(bank,subject).find(x=>x.key===key);
+ const pool=topicPracticePool(bank,subject,key);
+ const total=pool.previous.length+pool.related.length;
+ const c=$('taCount').value;
+ const n=c==='all'?total:Math.min(parseInt(c),total);
+ $('taInfo').textContent=t
+  ?`📊 ${t.label}: বিগত ${t.yearCount} বছরে ${t.prevCount} বার প্রশ্ন এসেছে • Practice-এ আগের বছরের ${pool.previous.length}টি + related অন্য ${pool.related.length}টি = ${total} MCQ • এখন ${n}টি practice হবে`
+  :'⚠️ এই topic-এ প্রশ্ন নেই।'}
+function taStart(){
+ const bank=$('taUnit').value,subject=$('taSubject').value,key=$('taTopic').value;
+ if(!bank||!subject||!key){alert('আগে university, unit, subject আর topic বেছে নাও।');return}
+ const pool=topicPracticePool(bank,subject,key);
+ const label=topicLabel(bank,subject,key);
+ let prev=shuffle(pool.previous),related=shuffle(pool.related);
+ const c=$('taCount').value;
+ if(c!=='all'){
+  const n=parseInt(c);
+  let pn=Math.min(prev.length,Math.ceil(n*2/3));
+  let rn=Math.min(related.length,n-pn);
+  pn=Math.min(prev.length,n-rn);
+  prev=prev.slice(0,pn);related=related.slice(0,rn);
+ }
+ const picked=prev.concat(related);
+ if(!picked.length){alert('এই topic-এ এখনো প্রশ্ন নেই। অন্য topic বেছে নাও।');return}
+ UNIT=bank;UNI=UNITS[bank].uni;
+ try{localStorage.setItem('du-unit',UNIT);localStorage.setItem('va-uni',UNI)}catch(e){}
+ rebuildIndex();
+ queue=picked.map(q=>Object.assign({},q,{topicLabel:label}));
+ queue.forEach(q=>{BY_ID[q.id]=q});
+ mode='practice';answers={};idx=0;
+ examTitle='📊 Topic Practice — '+(UNITS[bank].label||UNITS[bank].name)+' • '+(UNITS[bank].subjects[subject]||subject)+' • '+label;
+ show('quiz');renderQ()}
 function dailySubject(){
  const n=dhakaNow();
  const dayNum=Math.floor(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/86400000);
@@ -732,7 +1006,7 @@ function startDailySubject(){
  examTitle='📅 Daily Subject Exam — '+U().subjects[subject]+' ('+dateKey+')';
  queue=seededPick(subject,Math.min(25,pool.length),ALL_Q,rand);
  mockQs=queue;
- startTimer(queue.length*45);
+ startTimer(examSeconds(queue.length));
  show('quiz');renderQ()}
 async function sendComplaint(){
  const name=$('helpName').value.trim(),email=$('helpEmail').value.trim(),message=$('helpMsg').value.trim();
@@ -789,7 +1063,7 @@ function startPrevious(year){
  const y=DATA[UNIT].previous[year];
  mockQs=subjKeys().flatMap(s=>shuffle(y[s]||[]));
  queue=mockQs;answers={};idx=0;
- startTimer(queue.length*45);
+ startTimer(examSeconds(queue.length));
  show('quiz');renderQ();
 }
 function pick(subject,n,pool){if(!n)return[];return shuffle(pool.filter(q=>q.subject===subject)).slice(0,n)}
@@ -807,19 +1081,62 @@ function startMock(kind){
  const want=kind==='full'||kind==='prev'?Object.values(u.pattern).reduce((a,b)=>a+b,0):mockQs.length;
  if(mockQs.length<want){const used=new Set(mockQs.map(q=>q.id));
   mockQs=mockQs.concat(shuffle(ALL_Q.filter(q=>!used.has(q.id))).slice(0,want-mockQs.length))}
- queue=mockQs;startTimer(queue.length*45);show('quiz');renderQ();
+ queue=mockQs;startTimer(examSeconds(queue.length));show('quiz');renderQ();
+}
+/* Exam time option: default 45 sec/MCQ, chaile 30/60/90 sec ba custom total minute.
+   Daily Live fixed window (21:00-21:30), otay ei option lage na. */
+let timeOptReady=false;
+function timeOptionInit(){
+ const sel=$('timePer');if(!sel)return;
+ if(!timeOptReady){timeOptReady=true;
+  let v='45',c='';
+  try{v=localStorage.getItem('va-time-per')||'45';c=localStorage.getItem('va-time-custom')||''}catch(e){}
+  if(!['30','45','60','90','custom'].includes(v))v='45';
+  sel.value=v;$('timeCustomMin').value=c;
+ }
+ $('timeCustomMin').classList.toggle('hide',sel.value!=='custom');
+}
+function timeOptionChange(){
+ const sel=$('timePer');if(!sel)return;
+ try{localStorage.setItem('va-time-per',sel.value);
+  localStorage.setItem('va-time-custom',$('timeCustomMin').value||'')}catch(e){}
+ $('timeCustomMin').classList.toggle('hide',sel.value!=='custom');
+ refreshHome();
+}
+function examSeconds(n){
+ let v='45',c='';
+ const sel=(typeof document!=='undefined')?document.getElementById('timePer'):null;
+ if(sel&&sel.value){v=sel.value;const ci=document.getElementById('timeCustomMin');c=ci?ci.value:''}
+ else{try{v=localStorage.getItem('va-time-per')||'45';c=localStorage.getItem('va-time-custom')||''}catch(e){}}
+ if(v==='custom'){
+  const mins=parseFloat(c);
+  if(mins>0)return Math.round(Math.min(600,Math.max(1,mins))*60);
+  return n*45;
+ }
+ const per=parseInt(v);
+ return n*([30,45,60,90].includes(per)?per:45);
+}
+function examTimeLabel(n){
+ const sec=examSeconds(n);
+ const sel=(typeof document!=='undefined')?document.getElementById('timePer'):null;
+ const v=sel?sel.value:'45';
+ return formatTimer(sec)+(v==='custom'?' (custom)':' • '+v+' sec/MCQ');
 }
 function startTimer(sec){timeLeft=sec;clearInterval(timerInt);updTimer();
  timerInt=setInterval(()=>{timeLeft--;updTimer();
   if(timeLeft<=0){clearInterval(timerInt);submitMock(false)}},1000)}
+function formatTimer(sec){
+ sec=Math.max(0,Math.floor(sec));
+ const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;
+ const mm=String(m).padStart(2,'0'),ss=String(s).padStart(2,'0');
+ return h>0?h+':'+mm+':'+ss:mm+':'+ss}
 function updTimer(){const t=$('timer');t.classList.remove('hide');
- const m=Math.floor(Math.max(0,timeLeft)/60),s=Math.max(0,timeLeft)%60;
- t.textContent='⏱️ '+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+ t.textContent='⏱️ '+formatTimer(timeLeft);
  t.classList.toggle('low',timeLeft<=120)}
 function renderQ(){
  const q=queue[idx];if(!q)return;
  const tag=q.source==='previous'?`📜 ${U().label||U().name} ${q.year}`:'📚 Practice';
- $('qMeta').textContent=`${examTitle} • প্রশ্ন ${idx+1}/${queue.length} • ${U().subjects[q.subject]||q.subject} • ${tag}`;
+ $('qMeta').textContent=`${examTitle} • প্রশ্ন ${idx+1}/${queue.length} • ${U().subjects[q.subject]||q.subject} • ${tag}${q.topicLabel?' • 📊 '+q.topicLabel:''}`;
  $('qProg').style.width=((idx+1)/queue.length*100)+'%';
  $('qText').textContent=q.q;
  $('feedback').innerHTML='';
@@ -834,9 +1151,10 @@ function renderQ(){
   $('feedback').innerHTML=`<div class="exp">${ok?'✅ <b>সঠিক!</b>':'❌ <b>ভুল।</b> সঠিক উত্তর: <b>'+esc(q.opts[q.ans])+'</b>'}<br>${esc(q.exp||'')}</div>`;
  }
  const pal=$('palette');
- if(mode==='exam'){pal.classList.remove('hide');
+ /* Boro exam-e (100-er beshi proshno) number grid hide — shudhu progress bar + proshno number dekhabe */
+ if(mode==='exam'&&queue.length<=100){pal.classList.remove('hide');
   pal.innerHTML=queue.map((x,i)=>`<button class="${answers[x.id]!==undefined?'done':''} ${i===idx?'cur':''}" onclick="jump(${i})">${i+1}</button>`).join('');
- }else pal.classList.add('hide');
+ }else{pal.classList.add('hide');pal.innerHTML=''}
  $('timer').classList.toggle('hide',mode!=='exam');
  $('submitBtn').classList.toggle('hide',mode!=='exam');
  $('prevBtn').disabled=idx===0;
@@ -1012,9 +1330,17 @@ async function saveResult(score,right,wrong,skip){
  try{const rs=JSON.parse(localStorage.getItem('va-results'))||[];
   rs.push({title:examTitle,score:score,total:queue.length,correct:right,wrong:wrong,skipped:skip,unit:UNIT,at:Date.now()});
   localStorage.setItem('va-results',JSON.stringify(rs.slice(-100)))}catch(e){}
- if(!SESSION||!SESSION.user)return;
- try{await fetch(SB_URL+'/rest/v1/du_results',{method:'POST',headers:sbHeaders(true),
-  body:JSON.stringify({user_id:SESSION.user.id,unit:UNIT,exam_title:examTitle,score:score,total:queue.length,correct:right,wrong:wrong,skipped:skip})})}catch(e){}
+ try{
+  if(SESSION&&SESSION.user){
+   await fetch(SB_URL+'/rest/v1/du_results',{method:'POST',headers:sbHeaders(true),
+    body:JSON.stringify({user_id:SESSION.user.id,unit:UNIT,exam_title:examTitle,score:score,total:queue.length,correct:right,wrong:wrong,skipped:skip})});
+  }else{
+   /* Login chara exam: guest result admin-e dekha jabe (visitor_id shoho) */
+   await fetch(SB_URL+'/rest/v1/du_guest_results',{method:'POST',
+    headers:{...sbHeaders(false),'Prefer':'return=minimal'},
+    body:JSON.stringify({visitor_id:getVisitorId(),name:'Guest',unit:UNIT,exam_title:examTitle,score:score,total:queue.length,correct:right,wrong:wrong,skipped:skip})});
+  }
+ }catch(e){}
 }
 async function initAuth(){
  // Google OAuth redirect: tokens in URL hash
@@ -1150,12 +1476,17 @@ function startLivePractice(){
 const ADMIN_PIN_HASH='dda03abb38aa30f5c1d113aabb38d35e7f53143c2b96cfcb4a19a466408e4f05'; // sha256('va-admin:'+PIN) — PIN nije app-e nai
 let adminPinMem='';
 function escHtml(x){return String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function getVisitorId(){
+ let vid=null;
+ try{vid=localStorage.getItem('va-visitor-id')}catch(e){}
+ if(!vid){vid=(window.crypto&&crypto.randomUUID?crypto.randomUUID():'v'+Date.now()+Math.random().toString(36).slice(2));
+  try{localStorage.setItem('va-visitor-id',vid)}catch(e){}}
+ return vid;
+}
 async function logVisit(){
  try{
   if(sessionStorage.getItem('va-visit-logged'))return;
-  let vid=localStorage.getItem('va-visitor-id');
-  if(!vid){vid=(crypto.randomUUID?crypto.randomUUID():'v'+Date.now()+Math.random().toString(36).slice(2));
-   localStorage.setItem('va-visitor-id',vid)}
+  const vid=getVisitorId();
   sessionStorage.setItem('va-visit-logged','1');
   await fetch(SB_URL+'/rest/v1/du_visits',{method:'POST',
    headers:{...sbHeaders(false),'Prefer':'return=minimal'},
@@ -1182,12 +1513,21 @@ function renderAdmin(d){
  $('adSignups').textContent=d.signup_count;
  $('adComplaints').textContent=d.complaint_count;
  $('adRequests').textContent=(d.request_count==null?'—':d.request_count);
+ $('adGuestResults').textContent=(d.guest_result_count==null?'—':d.guest_result_count);
  $('adTotalVisits').textContent=d.total_visits;
  $('adTodayVisits').textContent=d.today_visits;
  $('adLast7').innerHTML=(d.last7&&d.last7.length)
   ?'<table><tr><th>Din</th><th>Visitor</th><th>Visit</th></tr>'+d.last7.map(x=>
     '<tr><td>'+escHtml(x.day)+'</td><td>'+escHtml(x.visitors)+'</td><td>'+escHtml(x.visits)+'</td></tr>').join('')+'</table>'
   :'<p class="muted">Ekhono visit nai.</p>';
+ $('adGuestList').innerHTML=(d.guest_results&&d.guest_results.length)
+  ?d.guest_results.map(g=>'<div class="wrongitem"><b>'+escHtml(g.name||'Guest')+'</b> — Score: <b>'
+    +escHtml(g.score)+'/'+escHtml(g.total)+'</b> • ✅ '+escHtml(g.correct)+' • ❌ '+escHtml(g.wrong)
+    +' • ⏭️ '+escHtml(g.skipped)+'<br><small>'
+    +escHtml(new Date(g.created_at).toLocaleString('en-GB',{timeZone:'Asia/Dhaka'}))
+    +' • Unit: '+escHtml(g.unit||'')+' • Visitor: '+escHtml(String(g.visitor_id||'').slice(0,8))+'…</small><br>'
+    +escHtml(g.exam_title||'')+'</div>').join('')
+  :'<p class="muted">Ekhono kono guest result nai.</p>';
  $('adComplaintList').innerHTML=(d.complaints&&d.complaints.length)
   ?d.complaints.map(c=>'<div class="wrongitem"><b>'+escHtml(c.name||'Nam nai')+'</b> '
     +escHtml(c.email||'')+'<br><small>'+escHtml(new Date(c.created_at).toLocaleString('en-GB',{timeZone:'Asia/Dhaka'}))
