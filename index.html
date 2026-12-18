@@ -82,7 +82,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:8px 16px 20px;l
 <main>
 
 <section id="home">
-<div class="card" id="installCard" style="background:linear-gradient(135deg,#12284a,#1d4e89);color:#fff">
+<div class="card hide" id="installCard" style="background:linear-gradient(135deg,#12284a,#1d4e89);color:#fff">
 <h2 style="color:#fff">📱 App Download করো</h2>
 <p style="margin:0 0 10px;opacity:.95">Button-এ click করলেই সরাসরি app download হবে। Android phone-এ APK download করে install করো, offline-ও model test দিতে পারবে। Download না করলেও website থেকেই সব চলবে।</p>
 <button class="btn gold" style="text-align:center;justify-content:center" onclick="installApp()">⬇️ App Download করো</button>
@@ -489,11 +489,37 @@ async function initAuth(){
  renderAuth();
  if(SESSION&&SESSION.user)afterLogin();
 }
-/* ---------- PWA install ---------- */
+/* ---------- PWA install / App download card ---------- */
 let deferredPrompt=null;
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;
- if(!localStorage.getItem('va-install-dismissed'))$('installCard').classList.remove('hide')});
-window.addEventListener('appinstalled',()=>{$('installCard').classList.add('hide')});
+/* App-er bhitore (APK WebView) ba installed PWA hole download card dekhano hobe na.
+   APK file:///android_asset/ theke load hoy, tai file: protocol-i boro signal;
+   sathe APK-r custom user-agent, android-app referrer ar standalone display-mode. */
+function isInstalledApp(){
+ try{
+  if(window.__VA_APK__===true||window.VarsityAdmissionApp)return true;
+  if(location.protocol==='file:'||location.protocol==='content:')return true;
+  if(/VarsityAdmissionApp/i.test(navigator.userAgent||''))return true;
+  if(/^android-app:\/\//.test(document.referrer||''))return true;
+  if(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)return true;
+  if(navigator.standalone===true)return true; /* iOS home-screen app */
+ }catch(e){}
+ return false;
+}
+function refreshInstallCard(){
+ const c=$('installCard');if(!c)return;
+ let off=false;
+ try{off=!!(localStorage.getItem('va-install-dismissed')||localStorage.getItem('va-installed'))}catch(e){}
+ c.classList.toggle('hide',isInstalledApp()||off);
+}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;refreshInstallCard()});
+window.addEventListener('appinstalled',()=>{
+ try{localStorage.setItem('va-installed','1')}catch(e){}
+ refreshInstallCard();
+});
+try{
+ const dm=window.matchMedia('(display-mode: standalone)');
+ if(dm.addEventListener)dm.addEventListener('change',refreshInstallCard);
+}catch(e){}
 function downloadApk(){
  const a=document.createElement('a');
  a.href='varsity-admission.apk';a.download='varsity-admission.apk';
@@ -502,7 +528,7 @@ function downloadApk(){
 async function installApp(){
  if(deferredPrompt){deferredPrompt.prompt();
   const c=await deferredPrompt.userChoice;deferredPrompt=null;
-  if(c.outcome==='accepted')$('installCard').classList.add('hide');
+  if(c.outcome==='accepted'){try{localStorage.setItem('va-installed','1')}catch(e){}refreshInstallCard()}
   else downloadApk();}
  else downloadApk();
 }
@@ -510,11 +536,9 @@ function dismissInstall(){$('installCard').classList.add('hide');
  try{localStorage.setItem('va-install-dismissed','1')}catch(e){}}
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
  navigator.serviceWorker.register('sw.js').catch(()=>{});
- // Download card: show right away unless already installed/dismissed
- if(window.matchMedia('(display-mode: standalone)').matches||location.protocol==='file:'
-   ||localStorage.getItem('va-install-dismissed'))$('installCard').classList.add('hide');
- else $('installCard').classList.remove('hide');
 }
+/* Download card: shudhu normal website-e dekhabe; APK/installed PWA/dismissed hole lukano */
+refreshInstallCard();
 
 
 /* ---------- Daily Live Model Test (21:00-21:30 Asia/Dhaka, no ranking) ---------- */
@@ -981,11 +1005,37 @@ async function initAuth(){
  renderAuth();
  if(SESSION&&SESSION.user)afterLogin();
 }
-/* ---------- PWA install ---------- */
+/* ---------- PWA install / App download card ---------- */
 let deferredPrompt=null;
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;
- if(!localStorage.getItem('va-install-dismissed'))$('installCard').classList.remove('hide')});
-window.addEventListener('appinstalled',()=>{$('installCard').classList.add('hide')});
+/* App-er bhitore (APK WebView) ba installed PWA hole download card dekhano hobe na.
+   APK file:///android_asset/ theke load hoy, tai file: protocol-i boro signal;
+   sathe APK-r custom user-agent, android-app referrer ar standalone display-mode. */
+function isInstalledApp(){
+ try{
+  if(window.__VA_APK__===true||window.VarsityAdmissionApp)return true;
+  if(location.protocol==='file:'||location.protocol==='content:')return true;
+  if(/VarsityAdmissionApp/i.test(navigator.userAgent||''))return true;
+  if(/^android-app:\/\//.test(document.referrer||''))return true;
+  if(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)return true;
+  if(navigator.standalone===true)return true; /* iOS home-screen app */
+ }catch(e){}
+ return false;
+}
+function refreshInstallCard(){
+ const c=$('installCard');if(!c)return;
+ let off=false;
+ try{off=!!(localStorage.getItem('va-install-dismissed')||localStorage.getItem('va-installed'))}catch(e){}
+ c.classList.toggle('hide',isInstalledApp()||off);
+}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;refreshInstallCard()});
+window.addEventListener('appinstalled',()=>{
+ try{localStorage.setItem('va-installed','1')}catch(e){}
+ refreshInstallCard();
+});
+try{
+ const dm=window.matchMedia('(display-mode: standalone)');
+ if(dm.addEventListener)dm.addEventListener('change',refreshInstallCard);
+}catch(e){}
 function downloadApk(){
  const a=document.createElement('a');
  a.href='varsity-admission.apk';a.download='varsity-admission.apk';
@@ -994,7 +1044,7 @@ function downloadApk(){
 async function installApp(){
  if(deferredPrompt){deferredPrompt.prompt();
   const c=await deferredPrompt.userChoice;deferredPrompt=null;
-  if(c.outcome==='accepted')$('installCard').classList.add('hide');
+  if(c.outcome==='accepted'){try{localStorage.setItem('va-installed','1')}catch(e){}refreshInstallCard()}
   else downloadApk();}
  else downloadApk();
 }
@@ -1002,11 +1052,9 @@ function dismissInstall(){$('installCard').classList.add('hide');
  try{localStorage.setItem('va-install-dismissed','1')}catch(e){}}
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
  navigator.serviceWorker.register('sw.js').catch(()=>{});
- // Download card: show right away unless already installed/dismissed
- if(window.matchMedia('(display-mode: standalone)').matches||location.protocol==='file:'
-   ||localStorage.getItem('va-install-dismissed'))$('installCard').classList.add('hide');
- else $('installCard').classList.remove('hide');
 }
+/* Download card: shudhu normal website-e dekhabe; APK/installed PWA/dismissed hole lukano */
+refreshInstallCard();
 
 
 /* ---------- Daily Live Model Test (21:00-21:30 Asia/Dhaka, no ranking) ---------- */
