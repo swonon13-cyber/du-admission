@@ -224,6 +224,14 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:8px 16px 20px;l
 <p class="muted hide" id="helpStatus" style="font-weight:700"></p>
 <button class="btn" style="text-align:center" onclick="sendComplaint()">📨 পাঠাও</button></div>
 
+<div class="card"><h2>💌 আবদার</h2>
+<p class="muted" style="margin-top:0">তুমি app থেকে আর কী চাও? কেমন feature থাকলে তোমার সুবিধা হতো, লিখে পাঠাও। পরের update-এ হয়তো সেটা add করে দেওয়া হবে।</p>
+<input class="search" id="reqName" placeholder="তোমার নাম">
+<input class="search" id="reqEmail" placeholder="Email / Gmail">
+<textarea class="search" id="reqMsg" rows="4" placeholder="তোমার আবদারটা লেখো… যেমন: আরো বেশি model test চাই" style="width:100%;padding:13px;border:2px solid #ecd9dd;border-radius:12px;font:inherit;margin:6px 0"></textarea>
+<p class="muted hide" id="reqStatus" style="font-weight:700"></p>
+<button class="btn" style="text-align:center" onclick="sendRequest()">💌 আবদার পাঠাও</button></div>
+
 <section id="admin" class="hide"><div class="card"><h2>🔐 Admin Panel</h2>
 <div id="adminLock">
 <p class="muted" style="margin-top:0">Shudhu admin-er jonno. PIN diye unlock koro.</p>
@@ -241,9 +249,11 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:8px 16px 20px;l
 <div class="row" style="margin-top:10px">
 <div class="stat"><b id="adTotalVisits">—</b>Total Visit</div>
 <div class="stat"><b id="adTodayVisits">—</b>Ajker Visit</div>
+<div class="stat"><b id="adRequests">—</b>আবদার</div>
 </div>
 <h3>📅 Last 7 Din</h3><div id="adLast7"></div>
 <h3>🆘 Complain List</h3><div id="adComplaintList"></div>
+<h3>💌 আবদার List</h3><div id="adRequestList"></div>
 <button class="btn2" onclick="refreshAdmin()">🔄 Refresh</button>
 <button class="btn2" onclick="lockAdmin()">🔒 Lock</button>
 </div>
@@ -742,6 +752,24 @@ async function sendComplaint(){
    localStorage.setItem('va-complaints-queue',JSON.stringify(q))}catch(_){}
   st.textContent='⚠️ এখন পাঠানো যায়নি, phone-এ save রাখা হয়েছে। Internet ঠিক হলে আবার পাঠাও।';
   st.style.color='var(--red)'}}
+async function sendRequest(){
+ const name=$('reqName').value.trim(),email=$('reqEmail').value.trim(),message=$('reqMsg').value.trim();
+ const st=$('reqStatus');st.classList.remove('hide');
+ if(!message){st.textContent='⚠️ আগে তোমার আবদারটা লেখো।';st.style.color='var(--red)';return}
+ st.textContent='⏳ পাঠানো হচ্ছে…';st.style.color='var(--mut)';
+ try{
+  const r=await fetch(SB_URL+'/rest/v1/du_requests',{method:'POST',
+   headers:{...sbHeaders(!!(SESSION&&SESSION.user)),'Prefer':'return=minimal'},
+   body:JSON.stringify({name:name||null,email:email||null,message:message,unit:UNIT})});
+  if(!r.ok)throw new Error('send failed');
+  st.textContent='✅ আবদার পৌঁছেছে! পরের update-এ হয়তো add করে দেওয়া হবে। ধন্যবাদ।';
+  st.style.color='var(--green)';$('reqMsg').value='';
+ }catch(e){
+  try{const q=JSON.parse(localStorage.getItem('va-requests-queue'))||[];
+   q.push({name,email,message,unit:UNIT,at:Date.now()});
+   localStorage.setItem('va-requests-queue',JSON.stringify(q))}catch(_){}
+  st.textContent='⚠️ এখন পাঠানো যায়নি, phone-এ save রাখা হয়েছে। Internet ঠিক হলে আবার পাঠাও।';
+  st.style.color='var(--red)'}}
 function goHome(){clearInterval(timerInt);refreshHome();show('home')}
 function recordAnswer(q,correct){
  const p=prog();p.att++;if(correct)p.cor++;
@@ -1153,6 +1181,7 @@ function renderAdmin(d){
  $('adTodayVisitors').textContent=d.today_visitors;
  $('adSignups').textContent=d.signup_count;
  $('adComplaints').textContent=d.complaint_count;
+ $('adRequests').textContent=(d.request_count==null?'—':d.request_count);
  $('adTotalVisits').textContent=d.total_visits;
  $('adTodayVisits').textContent=d.today_visits;
  $('adLast7').innerHTML=(d.last7&&d.last7.length)
@@ -1164,6 +1193,11 @@ function renderAdmin(d){
     +escHtml(c.email||'')+'<br><small>'+escHtml(new Date(c.created_at).toLocaleString('en-GB',{timeZone:'Asia/Dhaka'}))
     +' • '+escHtml(c.unit||'')+' • '+escHtml(c.status||'')+'</small><br>'+escHtml(c.message)+'</div>').join('')
   :'<p class="muted">Kono complain nai. 🎉</p>';
+ $('adRequestList').innerHTML=(d.requests&&d.requests.length)
+  ?d.requests.map(c=>'<div class="wrongitem"><b>'+escHtml(c.name||'Nam nai')+'</b> '
+    +escHtml(c.email||'')+'<br><small>'+escHtml(new Date(c.created_at).toLocaleString('en-GB',{timeZone:'Asia/Dhaka'}))
+    +' • '+escHtml(c.unit||'')+' • '+escHtml(c.status||'')+'</small><br>'+escHtml(c.message)+'</div>').join('')
+  :'<p class="muted">Ekhono kono abdar nai.</p>';
 }
 async function unlockAdmin(){
  const pin=$('adminPin').value.trim();
